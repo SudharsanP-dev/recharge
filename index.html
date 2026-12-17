@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Recharge Finder | Sudharsan P.</title>
+<title>Recharge Plan Picker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -145,12 +145,6 @@ select{font:16px "Google Sans",system-ui,sans-serif;width:100%;min-height:46px;p
 
 .sim2{margin-top:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:15px}
 .sim2:empty{display:none}
-.am-card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;border-radius:16px;background:var(--red);color:#fff;text-decoration:none}
-.am-card:hover{filter:brightness(1.06)}
-.am-ico{width:46px;height:46px;border-radius:13px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:700;font-size:22px}
-.am-card b{display:block;font-size:16px;font-weight:600}
-.am-card span{font-size:14px;opacity:.9}
-.am-card em{font-style:normal;font-weight:600;font-size:14px;background:#fff;color:var(--red);padding:8px 14px;border-radius:999px;white-space:nowrap}
 
 .nrow{display:grid;grid-template-columns:24px minmax(0,6.5em) minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .nrow .rk{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;color:var(--mute)}
@@ -169,27 +163,6 @@ select{font:16px "Google Sans",system-ui,sans-serif;width:100%;min-height:46px;p
 .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .rank:has(#rows:empty){display:none}
 
-.am-band{background:var(--red);color:#fff}
-.am-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.am-name{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;font-weight:600;font-size:18px}
-.am-logo{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:700;font-size:22px}
-.am-name .pill{font-weight:500;opacity:.9;font-size:15px;padding:4px 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px}
-.am-band h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;margin:0 0 16px;max-width:14ch;text-wrap:balance}
-.am-band p{margin:0 0 22px;max-width:52ch;font-size:17px;opacity:.95}
-.am-hook{font-weight:600;margin-bottom:14px;font-size:15px;opacity:.95}
-.am-btns{display:flex;flex-wrap:wrap;gap:10px}
-.am-btn{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:10px 22px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;background:#fff;color:#0b0b0c}
-.am-btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.75)}
-.am-btn:hover{filter:brightness(.96)}
-.am-feats{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.am-feats li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-.am-feats i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:700}
-.am-feats b{display:block;font-weight:600}
-.am-feats span{font-size:14px;opacity:.9}
-.am-small{font-size:13px;opacity:.85;margin-top:16px!important}
-.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px}
-.shots:empty{display:none}
-.shots img{flex:none;width:min(220px,60vw);border-radius:28px;border:6px solid #0b0b0c;scroll-snap-align:start;background:#0b0b0c}
 
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -214,10 +187,7 @@ td a{color:var(--mute)}
 .ig:hover{background:var(--ink);color:var(--bg)}
 .ig svg{width:20px;height:20px}
 
-.am-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--red);color:#fff;font-weight:500;font-size:15px}
-.am-bar a{background:#fff;color:#0b0b0c;padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
-.am-bar button{background:transparent;border:0;color:#fff;font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
-.am-bar[hidden]{display:none}
+
 footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16px);background:var(--bg)}
 .footer-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
 .footer-brand .brand{display:inline-flex;margin-bottom:6px}
@@ -225,15 +195,15 @@ footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16p
 .footer-bottom{text-align:right;font-size:13px;color:var(--mute)}
 .footer-bottom p{margin:0 0 4px}
 @media(max-width:600px){.footer-bottom{text-align:left}}
-@media(max-width:860px){.heroin{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}.am-grid{grid-template-columns:minmax(0,1fr)}.nav nav a:not(.navcta){display:none}}
-@media(max-width:600px){.am-bar span{display:none}.facts>div{padding:12px 14px}.facts b{font-size:24px}.am-card{grid-template-columns:46px minmax(0,1fr)}.am-card em{display:none}.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;font-size:14px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.nrow{grid-template-columns:22px minmax(0,5.5em) minmax(0,1fr)}}
+@media(max-width:860px){.heroin{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}.nav nav a:not(.navcta){display:none}}
+@media(max-width:600px){.facts>div{padding:12px 14px}.facts b{font-size:24px}.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;font-size:14px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.nrow{grid-template-columns:22px minmax(0,5.5em) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.bar i,.nb i{transition:width .4s ease}}
 </style>
 </head>
 <body id="top">
 <header class="nav"><div class="wrap navin">
-<a class="brand" href="#top"><span class="mark"></span>Smart Recharge Finder</a>
-<nav><a href="#picker">Find a plan</a><a href="#plans">All plans</a><a class="navcta" href="#picker">Find My Recharge</a></nav>
+<a class="brand" href="#top"><span class="mark"></span>Recharge Picker</a>
+<nav><a href="#picker">Find a plan</a><a href="#plans">All plans</a></nav>
 </div></header>
 
 <section class="band hero"><div class="wrap heroin">
@@ -317,7 +287,6 @@ footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16p
 <div class="res">
 <div id="pick"></div>
 <div class="sim2" id="s2"></div>
-<a class="am-card" id="amcard" href="#aboutmoney"><div class="am-ico">₹</div><div><b id="amcardh">Track this recharge in AboutMoney</b><span>India's fastest expense tracker. Share a payment screenshot and it's logged.</span></div><em>Get the app</em></a>
 <div class="card net" id="net"></div>
 <div class="card rank">
 <h2 id="rankh">Every plan that fits, by monthly cost</h2>
@@ -327,25 +296,6 @@ footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16p
 </div>
 </div></section>
 
-<section class="band am-band" id="aboutmoney"><div class="wrap am-grid">
-<div>
-<p class="am-name"><span class="am-logo">₹</span>AboutMoney <span class="pill">India's fastest expense tracker</span></p>
-<div class="am-hook" id="amhook">Recharge sorted. Now the rest of your money.</div>
-<h2>Track expenses with privacy, in seconds</h2>
-<p>Recharges, Swiggy orders, EMIs, that UPI payment you forgot about. AboutMoney uses AI to log your spending for you, so you never type it in again.</p>
-<div class="am-btns" id="ambtns"></div>
-<p class="am-small">Free to download, with optional Premium. Android and iPhone. Built for India: rupees, UPI and Indian tax rules.</p>
-</div>
-<div class="shots" id="shots"></div>
-<ul class="am-feats">
-<li><i>1</i><div><b>Share a screenshot, it's logged</b><span>Share a UPI or bank payment screen and the AI pulls out the amount, merchant, date and category.</span></div></li>
-<li><i>2</i><div><b>A month in seconds</b><span>Import a PDF bank statement and every transaction comes in at once.</span></div></li>
-<li><i>3</i><div><b>Never miss a due date</b><span>The Bills & Payment Planner gives you a heads-up before bills, EMIs and subscriptions are due.</span></div></li>
-<li><i>4</i><div><b>Split with friends, plan your taxes</b><span>Track shared bills in groups, and compare old vs new tax regimes.</span></div></li>
-<li><i>5</i><div><b>No bank login needed</b><span>Works without linking your bank account or sharing internet banking passwords.</span></div></li>
-</ul>
-</div>
-</div></section>
 
 <section class="band" id="plans"><div class="wrap">
 <h2 id="allh" style="font-size:clamp(24px,3vw,32px)">All plans</h2>
@@ -373,7 +323,6 @@ footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16p
   </div>
 </footer>
 
-<div class="am-bar" id="ambar"><span id="ambartxt">India's fastest expense tracker is free</span><a id="ambarlink" href="https://play.google.com/store/apps/details?id=com.techburner.aboutmoney&referrer=utm_source%3Drechargepicker%26utm_medium%3Dwebsite" target="_blank" rel="noopener">Get AboutMoney</a><button type="button" id="amx" aria-label="Close">×</button></div>
 
 <script>
 {
@@ -502,7 +451,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rs=n=>'₹'+n.toLocaleString('en-IN');
 const VALS=['any','m','q','y'],VALT=['Any','Monthly','2–3 months','Yearly'];
 const USEL=[[0,'Calls only','Just calls and SMS, almost no data.'],[1,'Light','WhatsApp, maps and a little browsing.'],[1.5,'Regular','About an hour of reels or YouTube a day.'],[2.5,'Heavy','2 to 3 hours of video a day.'],[99,'Binge','Hotspot, HD streaming, hours of video.']];
-const S={st:'',gb:1.5,val:'any',ops:Object.keys(OPS),g5:false,ott:false,cap:false,cur:'',sim2:'',pmin:0,pmax:0,mode:'best',sort:'pm',dir:1,hrs:[1,0.5,0.25,1,0.5,0],amx:false};
+const S={st:'',gb:1.5,val:'any',ops:Object.keys(OPS),g5:false,ott:false,cap:false,cur:'',sim2:'',pmin:0,pmax:0,mode:'best',sort:'pm',dir:1,hrs:[1,0.5,0.25,1,0.5,0]};
 // usage calculator: label, hint, GB per hour
 const USE=[['Reels and shorts','Instagram, YouTube Shorts',1],['YouTube, OTT on phone','standard quality',0.7],['Video calls','WhatsApp, Meet',0.3],['Social feeds, browsing, maps','',0.15],['Music streaming','',0.1],['Hotspot to a laptop','',1]];
 // Google Analytics 4: paste your Measurement ID between the quotes, e.g. 'G-AB12CD34EF'
@@ -521,9 +470,6 @@ $('cur').innerHTML+=Object.keys(OPS).map(o=>`<option value="${o}">${o}</option>`
 $('sim2').innerHTML+=Object.keys(OPS).map(o=>`<option value="${o}">${o}</option>`).join('');
 $('crows').innerHTML=USE.map((u,i)=>`<label class="crow" for="h${i}"><span>${u[0]}<small>${u[1]?u[1]+' · ':''}about ${u[2]>=1?u[2]+' GB':u[2]*1000+' MB'} an hour</small></span><input type="number" id="h${i}" min="0" max="16" step="0.25" inputmode="decimal" aria-label="${u[0]} hours a day"></label>`).join('');
 const calcGB=()=>USE.reduce((t,u,i)=>t+(+S.hrs[i]||0)*u[2],0)*1.1;
-const storeBtns=()=>{const p=`<a class="am-btn${isIOS?' alt':''}" href="${PLAY}" target="_blank" rel="noopener">Get it on Google Play</a>`,a=`<a class="am-btn${isIOS?'':' alt'}" href="${IOS}" target="_blank" rel="noopener">Download on the App Store</a>`;return isIOS?a+p:p+a};
-$('ambtns').innerHTML=storeBtns();
-$('ambarlink').href=isIOS?IOS:PLAY;
 
 const region=()=>S.st===''?null:STATES[+S.st][1];
 const stName=()=>S.st===''?'':STATES[+S.st][0];
@@ -602,8 +548,7 @@ function render(){
   USE.forEach((u,i)=>{const el=$('h'+i);if(document.activeElement!==el)el.value=S.hrs[i]});
   const cg=calcGB();$('cgb').textContent=cg.toFixed(1)+' GB';
   const cgr=Math.min(4,Math.ceil(cg*2)/2);$('cuse').textContent=cg<0.05?'Calls only':'Use '+cgr+' GB/day';
-  $('ambar').hidden=!!S.amx;
-  $('s2').innerHTML='';$('amcardh').textContent='Track this recharge in AboutMoney';$('amhook').textContent='Recharge sorted. Now the rest of your money.';
+  $('s2').innerHTML='';
 
   lastBest=null;
   if(!rc){
@@ -678,12 +623,6 @@ function render(){
         $('s2').innerHTML=`<b>Second SIM (${esc(S.sim2)}):</b> the cheapest way to keep it active is ${rs(keep.price)} for ${valTxt(keep.days)} (${esc(dataTxt(keep))}${keep.calls==='u'?', unlimited calls':''}), which works out to ${rs(keep.pm)} a month. <b>Both SIMs together: ${rs(tm)} a month, ${rs(ty)} a year.</b>${S.sim2===best.op?'':' Use the main SIM above for data and this one just to keep the number.'} <span class="sub">Source: ${srcLink(keep)}</span>`;
       }else $('s2').textContent=`No ${S.sim2} plan in this list is sold in ${stName()}.`;
     }
-    // AboutMoney hook tied to the result
-    let sv=0;
-    if(S.cur){const own=P.filter(p=>p.op===S.cur&&base(p,rc)).sort(byPrice)[0];if(own&&own.py>best.py)sv=own.py-best.py}
-    $('amcardh').textContent=sv>0?`Saving ${rs(sv)} a year? Track it in AboutMoney`:`Track this ${rs(best.price)} recharge in AboutMoney`;
-    $('amhook').textContent=sv>0?`You could save ${rs(sv)} a year on recharge. Find the next saving.`:`Your ${rs(best.pm)}/month recharge is sorted. Now the rest of your money.`;
-    $('ambartxt').textContent=`Got your plan? Track every rupee with India's fastest expense tracker`;
     const top=list.slice(0,10),max=Math.max(...top.map(p=>p.pm));
     $('rankh').textContent=list.length>10?`Top 10 of ${list.length} plans that fit, by monthly cost`:'Every plan that fits, by monthly cost';
     $('rows').innerHTML=top.map(p=>`<div class="row${p.id===best.id?' win':''}"><div class="nm"><span class="dot" style="background:${OPS[p.op]}"></span>${esc(p.op)} ${rs(p.price)} · ${p.days}d <span class="tag${nr.rank(p.op)===1?' t1':''}">#${nr.rank(p.op)}</span></div><div class="bar"><i style="width:${Math.max(4,p.pm/max*100)}%"></i></div><div class="val">${rs(p.pm)}/mo</div></div>`).join('');
@@ -712,7 +651,6 @@ $('st').addEventListener('change',e=>{S.st=e.target.value;render();track('select
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.href||'',w=a.id||(a.closest('[id]')||{}).id||'';
   if(h.includes('play.google.com'))track('store_click',{store:'google_play',placement:w});
   else if(h.includes('apps.apple.com'))track('store_click',{store:'app_store',placement:w});
-  else if(a.getAttribute('href')==='#aboutmoney')track('promo_click',{placement:w});
   else if(a.closest('td[data-l=Source]')||a.closest('.why')||a.closest('.sim2'))track('source_click',{placement:w});});
 $('gb').addEventListener('input',e=>{S.gb=+e.target.value;render()});
 $('valr').addEventListener('input',e=>{S.val=VALS[+e.target.value];render()});
@@ -727,7 +665,6 @@ $('pmax').addEventListener('input',e=>{let v=+e.target.value;if(v<(S.pmin||0)+50
 $('sim2').addEventListener('change',e=>{S.sim2=e.target.value;render()});
 $('crows').addEventListener('input',e=>{const i=+e.target.id.slice(1);if(e.target.id[0]!=='h')return;S.hrs[i]=Math.max(0,Math.min(16,+e.target.value||0));render()});
 $('cuse').addEventListener('click',()=>{const cg=calcGB();S.gb=cg<0.05?0:Math.min(4,Math.ceil(cg*2)/2);render()});
-$('amx').addEventListener('click',()=>{S.amx=true;render()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('tbl').tHead.addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=1}render()});
 try{if(window.matchMedia&&window.matchMedia('(min-width:861px)').matches)$('more').open=true}catch(e){}

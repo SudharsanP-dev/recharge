@@ -228,7 +228,13 @@ td a{color:var(--mute)}
 .am-bar a{background:#fff;color:#0b0b0c;padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
 .am-bar button{background:transparent;border:0;color:#fff;font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
 .am-bar[hidden]{display:none}
-
+footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16px);background:var(--bg)}
+.footer-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.footer-brand .brand{display:inline-flex;margin-bottom:6px}
+.footer-brand p{margin:0;font-size:14px;color:var(--mute)}
+.footer-bottom{text-align:right;font-size:13px;color:var(--mute)}
+.footer-bottom p{margin:0 0 4px}
+@media(max-width:600px){.footer-bottom{text-align:left}}
 @media(max-width:860px){.heroin{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}.am-grid{grid-template-columns:minmax(0,1fr)}.nav nav a:not(.navcta){display:none}}
 @media(max-width:600px){.am-bar span{display:none}.facts>div{padding:12px 14px}.facts b{font-size:24px}.am-card{grid-template-columns:46px minmax(0,1fr)}.am-card em{display:none}.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;font-size:14px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.nrow{grid-template-columns:22px minmax(0,5.5em) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.bar i,.nb i{transition:width .4s ease}}
@@ -373,10 +379,9 @@ td a{color:var(--mute)}
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="#" class="brand">Smart Recharge Finder</a>
+      <a href="#top" class="brand"><span class="mark"></span>Smart Recharge Finder</a>
       <p>Find the best prepaid recharge plan for your needs.</p>
     </div>
-
     <div class="footer-bottom">
       <p>Developed by Sudharsan P.</p>
       <p>MCA Student | Rathinam Technical Campus, Coimbatore</p>

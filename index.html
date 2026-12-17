@@ -187,16 +187,6 @@ select{font:16px "Google Sans",system-ui,sans-serif;width:100%;min-height:46px;p
 .am-feats b{display:block;font-weight:600}
 .am-feats span{font-size:14px;opacity:.9}
 .am-small{font-size:13px;opacity:.85;margin-top:16px!important}
-.reel{margin-bottom:18px}
-.reel-poster{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:18px;border-radius:18px;background:#0b0b0c;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2)}
-.reel-poster:hover .reel-play{transform:scale(1.06)}
-.reel-play{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;transition:transform .2s}
-.reel-play svg{width:28px;height:28px;margin-left:3px}
-.reel-txt b{display:block;font-size:17px;font-weight:600}
-.reel-txt span{font-size:14px;opacity:.8}
-.reel-frame{background:#fff;border-radius:18px;overflow:hidden;width:100%;max-width:380px;height:620px;margin-bottom:8px}
-.reel-frame iframe{display:block;width:100%;height:100%;border:0}
-.reel-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:15px}
 .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px}
 .shots:empty{display:none}
 .shots img{flex:none;width:min(220px,60vw);border-radius:28px;border:6px solid #0b0b0c;scroll-snap-align:start;background:#0b0b0c}
@@ -345,13 +335,6 @@ footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16p
 <p>Recharges, Swiggy orders, EMIs, that UPI payment you forgot about. AboutMoney uses AI to log your spending for you, so you never type it in again.</p>
 <div class="am-btns" id="ambtns"></div>
 <p class="am-small">Free to download, with optional Premium. Android and iPhone. Built for India: rupees, UPI and Indian tax rules.</p>
-</div>
-<div>
-<div class="reel" id="reel">
-<a class="reel-poster" id="reelposter" href="https://www.instagram.com/reel/DaSx9X-AB8B/" target="_blank" rel="noopener">
-<span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-<span class="reel-txt"><b>See AboutMoney in action</b><span>Watch the reel on Instagram ↗</span></span>
-</a>
 </div>
 <div class="shots" id="shots"></div>
 <ul class="am-feats">
@@ -729,8 +712,6 @@ $('st').addEventListener('change',e=>{S.st=e.target.value;render();track('select
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.href||'',w=a.id||(a.closest('[id]')||{}).id||'';
   if(h.includes('play.google.com'))track('store_click',{store:'google_play',placement:w});
   else if(h.includes('apps.apple.com'))track('store_click',{store:'app_store',placement:w});
-  else if(h.includes('/reel/'))track('reel_click',{placement:w});
-  else if(h.includes('instagram.com'))track('instagram_click',{placement:w});
   else if(a.getAttribute('href')==='#aboutmoney')track('promo_click',{placement:w});
   else if(a.closest('td[data-l=Source]')||a.closest('.why')||a.closest('.sim2'))track('source_click',{placement:w});});
 $('gb').addEventListener('input',e=>{S.gb=+e.target.value;render()});
@@ -749,7 +730,6 @@ $('cuse').addEventListener('click',()=>{const cg=calcGB();S.gb=cg<0.05?0:Math.mi
 $('amx').addEventListener('click',()=>{S.amx=true;render()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('tbl').tHead.addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=1}render()});
-try{const h=location.hostname;if(/^https?:$/.test(location.protocol)&&h&&!/claude|anthropic|localhost|usercontent/.test(h)){$('reel').innerHTML='<p style="font-weight:600;margin:0 0 10px;font-size:15px">See AboutMoney in action</p><div class="reel-frame"><iframe src="https://www.instagram.com/reel/DaSx9X-AB8B/embed/" title="AboutMoney reel on Instagram" loading="lazy" allow="encrypted-media; picture-in-picture" scrolling="no"></iframe></div><a class="reel-link" href="https://www.instagram.com/reel/DaSx9X-AB8B/" target="_blank" rel="noopener">Open on Instagram ↗</a>'}}catch(e){}
 try{if(window.matchMedia&&window.matchMedia('(min-width:861px)').matches)$('more').open=true}catch(e){}
 $('showall').addEventListener('click',()=>{S.all=!S.all;render();if(S.all)track('show_all_plans')});
 render();

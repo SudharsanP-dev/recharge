@@ -348,31 +348,47 @@ footer .mark::after{border-color:#0c0c0e}
   .panel,.card{padding:20px}
   .voucher .fig-num{font-size:64px}
 }
+.vlabel{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.vsearch{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px "Google Sans",system-ui,sans-serif}
+#villageSelect{margin-top:8px}
+.vupload{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+#villageFile{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+#villageFile:focus-visible+.sub{outline:3px solid var(--red)}
+.vstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.vstats>div{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--sf)}
+.vstats b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.vstats span{display:block;font-weight:600}
+.vtable{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:14px}
+.vtable>div{padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.vtable b{display:block;font-weight:600}
+.vtable span{color:var(--mute)}
+#villageCoverage:empty{display:none}
 </style>
 </head>
 <body id="top">
 <header class="nav"><div class="wrap navin">
 <a class="brand" href="#top"><span class="mark"></span>Smart Recharge Finder</a>
-<nav><a href="#how">How it works</a><a href="#picker">Find a plan</a><a href="#plans">All plans</a><a class="navcta" href="#picker">Find my plan</a></nav>
+<nav><a href="#how">How it works</a><a href="#village">Village coverage</a><a href="#picker">Find a plan</a><a href="#plans">All plans</a><a class="navcta" href="#picker">Find my plan</a></nav>
 </div></header>
 
 <section class="band hero"><div class="wrap heroin">
 <div>
+<span class="badge"><i></i>Plans reviewed Nov 2026 · Free · No sign-up</span>
 <h1>Find the cheapest recharge that works where you live</h1>
-<p class="lede">Pick your state and how much data you use. It compares every prepaid plan from Jio, Airtel, Vi and BSNL, ranks the networks in your state, and shows the plan that costs least per month.</p>
+<p class="lede">Use your location or search your village to see saved 4G/5G and speed readings, then compare prepaid plans from Jio, Airtel, Vi and BSNL. If there is no verified village record, the finder falls back to regional network rankings.</p>
 </div>
 <div class="facts">
 <div><b id="cnt">143</b><span>prepaid plans checked</span></div>
 <div><b>4</b><span>operators compared</span></div>
 <div><b>22</b><span>regions with network rankings</span></div>
-<div><b>Nov 2026</b><span>last checked, refreshed monthly</span></div>
+<div><b>Nov 2026</b><span>plan listings last reviewed</span></div>
 </div>
 </div></section>
 
 <section class="band steps" id="how"><div class="wrap">
 <p class="eyebrow">How it works</p>
 <div class="step-grid">
-<div class="step"><span class="num">1</span><b>Choose your state</b><span>Networks and plans differ by state, so we start there.</span></div>
+<div class="step"><span class="num">1</span><b>Find your village</b><span>Allow location access or search the saved village dataset.</span></div>
 <div class="step"><span class="num">2</span><b>Tell us your data use</b><span>Use the slider, or work it out from your daily hours.</span></div>
 <div class="step"><span class="num">3</span><b>Get your plan</b><span>See the cheapest plan that works, with catches explained in plain words.</span></div>
 </div>
@@ -383,6 +399,18 @@ footer .mark::after{border-color:#0c0c0e}
 <div class="lab"><label for="st">Which state are you in?</label></div>
 <select id="st"></select>
 <p class="sub">Network quality and some plans change by state.</p>
+</div>
+<div class="ctl" id="village">
+<div class="lab"><span>Check your village coverage</span></div>
+<button type="button" class="mini" id="locate">Use my current location</button>
+<label class="vlabel" for="vsearch">Or search district, taluk, village or village code</label>
+<input class="vsearch" id="vsearch" type="search" placeholder="e.g. Coimbatore, Sulur, village name" autocomplete="off">
+<select id="villageSelect" aria-label="Choose a village" disabled><option value="">No village dataset loaded</option></select>
+<label class="vupload" for="villageFile">Load a CSV for this visit</label>
+<input id="villageFile" type="file" accept=".csv,text/csv">
+<a class="sub" href="village-data.csv" download>Download the CSV template</a>
+<p class="sub" id="villageStatus" aria-live="polite">Loading village records…</p>
+<p class="sub">Your GPS coordinates stay in this browser and are not saved or sent to a server. Location access requires permission and HTTPS.</p>
 </div>
 <div class="ctl">
 <div class="lab">Pick the plan by</div>
@@ -443,6 +471,7 @@ footer .mark::after{border-color:#0c0c0e}
 </form>
 
 <div class="res">
+<div class="card" id="villageCoverage" aria-live="polite"></div>
 <div id="pick"></div>
 <div class="sim2" id="s2"></div>
 <div class="card net" id="net"></div>
@@ -491,6 +520,7 @@ const STATES=[['Andhra Pradesh','AP'],['Arunachal Pradesh','NE'],['Assam','AS'],
 const WIN={AP:'J J A J J V A',AS:'J J V J J J A',BR:'J AJ A J A V V',DL:'J J A J J V A',GJ:'J A V J A V V',HR:'J J A J A V A',HP:'J A A J A A A',JK:'J J A J J A J',KA:'J J A J J V A',KL:'J J A J J V A',KO:'J J A J J A J',MP:'J A A J J V A',MH:'J A A J J A V',MU:'J J V J J V V',NE:'J J V J J J A',OD:'J A V J J A A',PB:'J J V J A AV V',RJ:'A A A J J A A',TN:'J J A J J V A',UE:'J A A J V V V',UW:'J A A J A A A',WB:'J J A J J V V'};
 const MET=['reliability','video','gaming','download speed','5G speed','5G video','5G gaming'],WT=[2,1,1,2,1,.5,.5],L2O={J:'Jio',A:'Airtel',V:'Vi'};
 const VI5G=['AP','BR','DL','GJ','HR','KA','KL','KO','MP','MH','MU','PB','RJ','TN','UE','UW','WB'];
+let villageData=[],selectedVillageIndex=-1,deviceCoordinates=null;
 
 // where each plan was checked
 const SRC=[null,
@@ -607,6 +637,110 @@ function netRank(code){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'₹'+n.toLocaleString('en-IN');
+const selectedVillage=()=>selectedVillageIndex<0?null:villageData[selectedVillageIndex]||null;
+const operatorName=value=>{
+  const name=String(value||'').trim().toLowerCase();
+  return name==='jio'||name.startsWith('jio ')?'Jio':name==='airtel'||name.startsWith('airtel ')?'Airtel':name==='vi'||name.startsWith('vi ')||name.includes('vodafone idea')?'Vi':name==='bsnl'||name.startsWith('bsnl ')?'BSNL':null;
+};
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const requiredVillageColumns=['District','Taluk','Village_Name','Village_Code','Latitude','Longitude','Jio_4G','Jio_5G','Airtel_4G','Airtel_5G','Vi_4G','Vi_5G','BSNL_4G','BSNL_5G','Best_Network','Download_Speed','Upload_Speed','Last_Verified'];
+function parseVillageCSV(text){
+  text=String(text).replace(/^\uFEFF/,'');
+  const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}
+    else if(c==='"')quoted=!quoted;
+    else if(c===','&&!quoted){row.push(cell);cell=''}
+    else if((c==='\n'||c==='\r')&&!quoted){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';
+    }else cell+=c;
+  }
+  if(quoted)throw new Error('The CSV has an unclosed quoted field.');
+  row.push(cell);if(row.some(v=>v.trim()))rows.push(row);
+  if(!rows.length)throw new Error('The CSV is empty.');
+  const headers=rows[0].map(norm),missing=requiredVillageColumns.filter(col=>!headers.includes(norm(col)));
+  if(missing.length)throw new Error('Missing CSV columns: '+missing.join(', ')+'.');
+  const col=name=>headers.indexOf(norm(name));
+  const records=rows.slice(1).map((cells,i)=>{
+    if(cells.length!==headers.length)throw new Error('Row '+(i+2)+': expected '+headers.length+' columns but found '+cells.length+'. Check for missing commas or unescaped quotes.');
+    const get=name=>(cells[col(name)]||'').trim();
+    const latitude=Number(get('Latitude')),longitude=Number(get('Longitude'));
+    if(!get('District')||!get('Taluk')||!get('Village_Name'))throw new Error('Row '+(i+2)+': District, Taluk and Village_Name are required.');
+    if(!get('Latitude')||!get('Longitude')||!Number.isFinite(latitude)||latitude < -90||latitude > 90||!Number.isFinite(longitude)||longitude < -180||longitude > 180)throw new Error('Row '+(i+2)+': Latitude and Longitude must be valid decimal coordinates.');
+    return {district:get('District'),taluk:get('Taluk'),villageName:get('Village_Name'),villageCode:get('Village_Code'),latitude,longitude,jio4g:get('Jio_4G'),jio5g:get('Jio_5G'),airtel4g:get('Airtel_4G'),airtel5g:get('Airtel_5G'),vi4g:get('Vi_4G'),vi5g:get('Vi_5G'),bsnl4g:get('BSNL_4G'),bsnl5g:get('BSNL_5G'),bestNetwork:get('Best_Network'),downloadSpeed:get('Download_Speed'),uploadSpeed:get('Upload_Speed'),lastVerified:get('Last_Verified'),state:headers.includes('state')?get('State'):''};
+  });
+  return records;
+}
+function refreshVillageOptions(){
+  const select=$('villageSelect'),query=norm($('vsearch').value);
+  const matches=query.length<2?[]:villageData.map((record,index)=>({record,index})).filter(item=>norm([item.record.district,item.record.taluk,item.record.villageName,item.record.villageCode].join(' ')).includes(query)).slice(0,100);
+  select.innerHTML='<option value="">'+(query.length<2?'Type at least 2 characters to search':matches.length?'Choose a matching village': 'No matching village')+'</option>'+matches.map(({record,index})=>`<option value="${index}">${esc(record.villageName)} · ${esc(record.taluk)}, ${esc(record.district)}${record.villageCode?' · '+esc(record.villageCode):''}</option>`).join('');
+  if(selectedVillageIndex>=0&&!matches.some(item=>item.index===selectedVillageIndex)){
+    const record=selectedVillage();
+    if(record)select.insertAdjacentHTML('beforeend',`<option value="${selectedVillageIndex}">${esc(record.villageName)} · ${esc(record.taluk)}, ${esc(record.district)}</option>`);
+  }
+  select.disabled=!villageData.length;
+  select.value=selectedVillageIndex>=0?String(selectedVillageIndex):'';
+}
+function stateIndex(name){
+  const value=norm(name);
+  if(!value)return -1;
+  const exact=STATES.findIndex(item=>norm(item[0])===value);
+  return exact>=0?exact:value.length>=4?STATES.findIndex(item=>norm(item[0]).startsWith(value)):-1;
+}
+function distanceKm(a,b){
+  const radians=n=>n*Math.PI/180,lat1=radians(a.latitude),lat2=radians(b.latitude),dLat=lat2-lat1,dLon=radians(b.longitude-a.longitude);
+  const h=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;
+  return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+}
+function renderVillageCoverage(){
+  const record=selectedVillage(),panel=$('villageCoverage');
+  if(!record){panel.innerHTML='';return}
+  const ops=[['Jio','jio4g','jio5g'],['Airtel','airtel4g','airtel5g'],['Vi','vi4g','vi5g'],['BSNL','bsnl4g','bsnl5g']];
+  const distance=deviceCoordinates?distanceKm(deviceCoordinates,record).toFixed(1)+' km from your location':null;
+  panel.innerHTML=`<h2>Coverage near ${esc(record.villageName)}</h2>
+    <p class="sub">${esc(record.taluk)}, ${esc(record.district)}${record.villageCode?' · Village code '+esc(record.villageCode):''}${record.state?' · '+esc(record.state):''}${distance?' · '+distance:''}</p>
+    <div class="vstats"><div><b>Best network in dataset</b><span>${esc(record.bestNetwork||'Not provided')}</span></div><div><b>Download speed</b><span>${esc(record.downloadSpeed||'Not provided')}${record.downloadSpeed?' Mbps':''}</span></div><div><b>Upload speed</b><span>${esc(record.uploadSpeed||'Not provided')}${record.uploadSpeed?' Mbps':''}</span></div><div><b>Last verified</b><span>${esc(record.lastVerified||'Not provided')}</span></div></div>
+    <div class="vtable">${ops.map(([name,four,five])=>`<div><b>${name}</b><span>4G: ${esc(record[four]||'Not provided')}<br>5G: ${esc(record[five]||'Not provided')}</span></div>`).join('')}</div>
+    <p class="sub">Coverage and speed are only as current as this CSV record. Speeds are shown as provided; check whether your dataset uses Mbps.</p>`;
+}
+function useVillage(index){
+  selectedVillageIndex=index;
+  deviceCoordinates=null;
+  const record=selectedVillage(),indexForState=record&&stateIndex(record.state);
+  S.st=indexForState>=0?String(indexForState):'';
+  renderVillageCoverage();refreshVillageOptions();render();
+  if(record)$('villageStatus').textContent='Showing the saved record for '+record.villageName+'.'+(indexForState<0?' Select your state above to compare plans sold in your area.':'');
+}
+function loadVillageRecords(records,source){
+  villageData=records;selectedVillageIndex=-1;
+  refreshVillageOptions();renderVillageCoverage();
+  $('villageStatus').textContent=records.length?records.length+' village records loaded from '+source+'. Search by village or tap “Use my current location”.':source==='village-data.csv'?'The CSV is loading correctly, but it has no village records yet. Add verified rows to village-data.csv in your GitHub repository.':source+' contains no village records. Add at least one verified village row and import it again.';
+  if(deviceCoordinates)matchCurrentLocation();
+}
+function matchCurrentLocation(){
+  if(!deviceCoordinates)return;
+  if(!villageData.length){
+    selectedVillageIndex=-1;refreshVillageOptions();renderVillageCoverage();
+    $('villageStatus').textContent='Location received, but no village records are available yet. Add verified rows to village-data.csv.';
+    return;
+  }
+  let nearest=-1,distance=Infinity;
+  villageData.forEach((record,index)=>{const d=distanceKm(deviceCoordinates,record);if(d<distance){nearest=index;distance=d}});
+  if(distance>5){
+    selectedVillageIndex=-1;$('vsearch').value='';refreshVillageOptions();renderVillageCoverage();render();
+    $('villageStatus').textContent='No listed village is within 5 km. The nearest record, '+villageData[nearest].villageName+', is '+distance.toFixed(1)+' km away and was not used. Choose a village manually or select your state.';
+    return;
+  }
+  selectedVillageIndex=nearest;
+  const record=selectedVillage(),indexForState=record&&stateIndex(record.state);
+  S.st=indexForState>=0?String(indexForState):'';
+  $('vsearch').value=record.villageName;
+  refreshVillageOptions();renderVillageCoverage();render();
+  $('villageStatus').textContent='Nearest listed village: '+record.villageName+' ('+distance.toFixed(1)+' km away). Confirm this is your area.'+(indexForState<0?' Select your state above to compare plans sold in your area.':'');
+}
 const VALS=['any','m','q','y'],VALT=['Any','Monthly','2–3 months','Yearly'];
 const USEL=[[0,'Calls only','Just calls and SMS, almost no data.'],[1,'Light','WhatsApp, maps and a little browsing.'],[1.5,'Regular','About an hour of reels or YouTube a day.'],[2.5,'Heavy','2 to 3 hours of video a day.'],[99,'Binge','Hotspot, HD streaming, hours of video.']];
 const S={st:'',gb:1.5,val:'any',ops:Object.keys(OPS),g5:false,ott:false,cap:false,cur:'',sim2:'',pmin:0,pmax:0,mode:'best',sort:'pm',dir:1,hrs:[1,0.5,0.25,1,0.5,0]};
@@ -618,11 +752,31 @@ const track=(n,o)=>{try{if(window.gtag)window.gtag('event',n,o||{})}catch(e){}};
 if(GA_ID){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',GA_ID);const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g)}
 const PLAY='https://play.google.com/store/apps/details?id=com.techburner.aboutmoney&referrer=utm_source%3Drechargepicker%26utm_medium%3Dwebsite',IOS='https://apps.apple.com/in/app/aboutmoney-expense-tracker/id6771859753';
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
-try{Object.assign(S,JSON.parse(localStorage.getItem('rpp3')||'{}'))}catch(e){}
+try{
+  const saved=JSON.parse(localStorage.getItem('rpp3')||'{}');
+  if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
+    for(const key of ['st','gb','val','ops','g5','ott','cap','cur','sim2','pmin','pmax','mode','sort','dir','hrs','all','v4'])if(Object.prototype.hasOwnProperty.call(saved,key))S[key]=saved[key];
+  }
+}catch(e){}
 if(!S.v4){S.mode='best';S.v4=1}
+S.st=S.st!==''&&Number.isInteger(+S.st)&&+S.st>=0&&+S.st<STATES.length?String(+S.st):'';
+S.gb=[0,.5,1,1.5,2,2.5,3,3.5,4].includes(+S.gb)?+S.gb:1.5;
+S.val=VALS.includes(S.val)?S.val:'any';
+S.mode=['best','price','net'].includes(S.mode)?S.mode:'best';
+S.ops=Array.isArray(S.ops)?S.ops.filter(operator=>Object.prototype.hasOwnProperty.call(OPS,operator)):Object.keys(OPS);
+S.g5=!!S.g5;S.ott=!!S.ott;S.cap=!!S.cap;
+S.cur=Object.prototype.hasOwnProperty.call(OPS,S.cur)?S.cur:'';
+S.sim2=Object.prototype.hasOwnProperty.call(OPS,S.sim2)?S.sim2:'';
+S.pmin=Math.max(0,Math.min(4000,Math.round((Number(S.pmin)||0)/50)*50));
+S.pmax=Math.max(0,Math.min(4000,Math.round((Number(S.pmax)||0)/50)*50));
+if(S.pmax&&S.pmin>S.pmax)S.pmin=0;
+S.dir=S.dir===-1?-1:1;
+S.sort=['op','price','days','dd','pm','nr','u5','s','ott'].includes(S.sort)?S.sort:'pm';
+S.hrs=Array.isArray(S.hrs)?USE.map((_,i)=>Math.max(0,Math.min(16,Number(S.hrs[i])||0))):[1,0.5,0.25,1,0.5,0];
 
 $('cnt').textContent=P.length;
 $('st').innerHTML='<option value="">Choose your state</option>'+STATES.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+$('villageSelect').innerHTML='<option value="">Type at least 2 characters to search</option>';
 $('ops').innerHTML=Object.keys(OPS).map(o=>`<button type="button" class="chip" data-v="${o}"><span class="dot" style="background:${OPS[o]};margin-right:6px"></span>${o}</button>`).join('');
 $('cur').innerHTML+=Object.keys(OPS).map(o=>`<option value="${o}">${o}</option>`).join('');
 $('sim2').innerHTML+=Object.keys(OPS).map(o=>`<option value="${o}">${o}</option>`).join('');
@@ -709,6 +863,7 @@ function render(){
   $('s2').innerHTML='';
 
   lastBest=null;
+  renderVillageCoverage();
   if(!rc){
     $('opwarn').textContent='';
     $('pick').innerHTML='<div class="empty"><h2>First, which state are you in?</h2><p class="sub" style="font-size:15px">Choose it at the top of the form. Network quality, 5G and many plans depend on where you live, so the pick changes by state.</p></div>';
@@ -717,12 +872,13 @@ function render(){
   }
   const nr=netRank(rc);
   const weakOps=nr.order.filter(o=>nr.rank(o)>=3);
-  $('opwarn').textContent=`In ${stName()}, ${weakOps.join(' and ')} have the weakest networks in Opensignal's tests.`+(S.ops.length&&S.ops.every(o=>weakOps.includes(o))?' You\'ve only kept those, so expect weaker signal.':'');
+  $('opwarn').textContent=`In ${stName()}, ${weakOps.join(' and ')} have the weakest networks in Opensignal's regional tests.`+(S.ops.length&&S.ops.every(o=>weakOps.includes(o))?' You\'ve only kept those, so expect weaker signal.':'');
   const list=P.filter(p=>fits(p,rc)).sort(byPrice);
   const topNet=nr.order.find(o=>S.ops.includes(o)&&list.some(p=>p.op===o));
   const best=S.mode==='net'?(list.find(p=>p.op===topNet&&p.days<=365)||list.find(p=>p.op===topNet)):S.mode==='best'?pickBest(list,nr):list[0];
 
-  $('net').innerHTML=`<h2>Network in ${esc(stName())}</h2>`+nr.order.map((o,i,_,mx=Math.max(1,...Object.values(nr.sc)))=>`<div class="nrow${i?'':' top'}"><div class="rk">${i+1}</div><div class="on"><span class="dot" style="background:${OPS[o]}"></span> ${o}</div><div class="nb"><i style="width:${Math.max(3,nr.sc[o]/mx*100)}%"></i></div><div class="w">${nr.wins[o].length?'Wins '+nr.wins[o].join(', '):(o==='BSNL'?'Wins nothing here. 4G only, slowest in tests':'Wins no category here')}</div></div>`).join('')+`<p class="sub">Opensignal, ${esc(RG[rc])} region, February 2026 report.${rc==='DL'||rc==='MU'?' In Delhi and Mumbai, BSNL service runs through MTNL, so its plans there may differ.':''}</p>`;
+  const village=selectedVillage(),place=village?village.villageName+', '+village.taluk:stName();
+  $('net').innerHTML=`<h2>Regional network rankings${village?' · '+esc(place):' · '+esc(stName())}</h2>`+nr.order.map((o,i,_,mx=Math.max(1,...Object.values(nr.sc)))=>`<div class="nrow${i?'':' top'}"><div class="rk">${i+1}</div><div class="on"><span class="dot" style="background:${OPS[o]}"></span> ${o}</div><div class="nb"><i style="width:${Math.max(3,nr.sc[o]/mx*100)}%"></i></div><div class="w">${nr.wins[o].length?'Wins '+nr.wins[o].join(', '):(o==='BSNL'?'Wins nothing here. 4G only, slowest in tests':'Wins no category here')}</div></div>`).join('')+`<p class="sub">Opensignal, ${esc(RG[rc])} region, February 2026 report. Regional results are not village-level signal measurements.${village&&operatorName(village.bestNetwork)?' The village dataset separately lists '+esc(village.bestNetwork)+' as best at this location.':''}${rc==='DL'||rc==='MU'?' In Delhi and Mumbai, BSNL service runs through MTNL, so its plans there may differ.':''}</p>`;
 
   if(!best){
     $('pick').innerHTML='<div class="empty"><h2>No plan matches all of that</h2><p class="sub" style="font-size:15px">Try a wider price range, another recharge period, more operators, or less daily data.</p></div>';
@@ -770,7 +926,13 @@ function render(){
     $('cp').onclick=()=>{
       const t=`${best.op} ₹${best.price} · ${valTxt(best.days)} · ${dataTxt(best)} · ${best.calls==='u'?'unlimited calls':best.ott}${u5(best,rc)?' · unlimited 5G':''} (₹${best.pm}/month, ${RANKTXT[r].toLowerCase()} in ${stName()})`;
       track('copy_plan',{operator:best.op,price:best.price});
-      navigator.clipboard.writeText(t).then(()=>{$('cp').textContent='Copied'},()=>{$('cp').textContent='Copy failed'});
+      const button=$('cp');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(()=>{button.textContent='Copied'},()=>{button.textContent='Copy failed'});
+      }else{
+        const field=document.createElement('textarea');field.value=t;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+        const copied=document.execCommand('copy');field.remove();button.textContent=copied?'Copied':'Copy failed';
+      }
       setTimeout(()=>{const c=$('cp');if(c)c.textContent='Copy this plan'},1800);
     };
     // second SIM: cheapest way to keep that number active in this state
@@ -805,7 +967,7 @@ function renderTable(rc,nr){
   for(const th of $('tbl').tHead.rows[0].cells){if(th.dataset.k===S.sort)th.setAttribute('aria-sort',S.dir>0?'ascending':'descending');else th.removeAttribute('aria-sort')}
 }
 
-$('st').addEventListener('change',e=>{S.st=e.target.value;render();track('select_state',{state:stName()});if(lastBest)track('plan_recommended',{state:stName(),operator:lastBest.op,price:lastBest.price})});
+$('st').addEventListener('change',e=>{S.st=e.target.value;selectedVillageIndex=-1;deviceCoordinates=null;$('vsearch').value='';refreshVillageOptions();renderVillageCoverage();render();track('select_state',{state:stName()});if(lastBest)track('plan_recommended',{state:stName(),operator:lastBest.op,price:lastBest.price})});
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.href||'',w=a.id||(a.closest('[id]')||{}).id||'';
   if(h.includes('play.google.com'))track('store_click',{store:'google_play',placement:w});
   else if(h.includes('apps.apple.com'))track('store_click',{store:'app_store',placement:w});
@@ -827,7 +989,44 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 $('tbl').tHead.addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=1}render()});
 try{if(window.matchMedia&&window.matchMedia('(min-width:861px)').matches)$('more').open=true}catch(e){}
 $('showall').addEventListener('click',()=>{S.all=!S.all;render();if(S.all)track('show_all_plans')});
+$('vsearch').addEventListener('input',refreshVillageOptions);
+$('villageSelect').addEventListener('change',e=>{
+  if(e.target.value===''){selectedVillageIndex=-1;renderVillageCoverage();render();return}
+  useVillage(+e.target.value);
+});
+$('villageFile').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{loadVillageRecords(parseVillageCSV(String(reader.result||'')),file.name)}
+    catch(error){$('villageStatus').textContent='Could not load '+file.name+': '+error.message;console.error('Village CSV import failed',error)}
+  };
+  reader.onerror=()=>{$('villageStatus').textContent='Could not read '+file.name+'. Try saving it as UTF-8 CSV and import again.'};
+  reader.readAsText(file);
+});
+$('locate').addEventListener('click',()=>{
+  if(!navigator.geolocation){$('villageStatus').textContent='This browser does not support location access. Search for a village or choose your state instead.';return}
+  $('villageStatus').textContent='Requesting your location… Allow access in your browser when prompted.';
+  navigator.geolocation.getCurrentPosition(position=>{
+    if(position.coords.accuracy>5000){
+      deviceCoordinates=null;$('villageStatus').textContent='Your location estimate is too imprecise to match a village reliably. Search for a village or choose your state instead.';return;
+    }
+    deviceCoordinates={latitude:position.coords.latitude,longitude:position.coords.longitude};
+    selectedVillageIndex=-1;$('vsearch').value='';refreshVillageOptions();
+    matchCurrentLocation();
+  },error=>{
+    const message=error.code===1?'Location permission was denied. Allow it in your browser settings, or search for a village.':error.code===2?'Your location could not be determined. Try again or search for a village.':'Location request timed out. Try again or search for a village.';
+    $('villageStatus').textContent=message;
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+});
 render();
+fetch(new URL('village-data.csv',document.baseURI)).then(response=>{
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  return response.text();
+}).then(text=>loadVillageRecords(parseVillageCSV(text),'village-data.csv')).catch(error=>{
+  $('villageStatus').textContent='Could not load village-data.csv ('+error.message+'). You can still import a CSV for this visit or choose your state.';
+  console.error('Village CSV load failed',error);
+});
 }
 </script>
 <script>
